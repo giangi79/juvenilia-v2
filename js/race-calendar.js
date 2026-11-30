@@ -47,7 +47,7 @@ function showCalendar(){
   $('publicHistoryView')?.classList.add('hidden');
   $('raceCalendarView')?.classList.remove('hidden');
   $('eventTitle').textContent='CALENDARIO GARE';
-  $('eventDescription').textContent='Le prossime competizioni comunicate alla squadra.';
+  $('eventDescription').textContent='Le competizioni passate e future comunicate alla squadra.';
   refresh();
 }
 
@@ -65,17 +65,16 @@ function render(){
   if(!host||!title)return;
   title.textContent='Calendario agonistico '+seasonLabel();
   host.replaceChildren();
-  const today=new Date();today.setHours(0,0,0,0);
-  const upcoming=entries.filter(item=>parseDate(item.end_date||item.start_date)>=today);
-  if(!upcoming.length){
+  const allEntries=entries;
+  if(!allEntries.length){
     const empty=document.createElement('p');
     empty.className='muted';
-    empty.textContent='Nessuna gara futura inserita.';
+    empty.textContent='Nessuna gara inserita.';
     host.append(empty);
     return;
   }
   const grouped=new Map();
-  upcoming.forEach(item=>{
+  allEntries.forEach(item=>{
     const key=(item.start_date||'').slice(0,7);
     if(!grouped.has(key))grouped.set(key,{label:monthLabel(item.start_date),items:[]});
     grouped.get(key).items.push(item);
@@ -130,10 +129,6 @@ function render(){
   });
 }
 
-function upcomingEntries(){
-  const today=new Date();today.setHours(0,0,0,0);
-  return entries.filter(item=>parseDate(item.end_date||item.start_date)>=today);
-}
 
 function pdfColor(key){
   return ({
@@ -159,8 +154,8 @@ async function logoDataUrl(){
 async function downloadCalendarPdf(){
   const JsPDF=window.jspdf?.jsPDF;
   if(!JsPDF){toast('Il generatore PDF non è ancora pronto. Riprova tra un istante.');return}
-  const items=upcomingEntries();
-  if(!items.length){toast('Non ci sono gare future da scaricare.');return}
+  const items=entries;
+  if(!items.length){toast('Non ci sono gare da scaricare.');return}
   const doc=new JsPDF({orientation:'landscape',unit:'mm',format:'a4'});
   const width=doc.internal.pageSize.getWidth(),height=doc.internal.pageSize.getHeight();
   const groups=new Map();
@@ -169,29 +164,42 @@ async function downloadCalendarPdf(){
     if(!groups.has(key))groups.set(key,{label:monthLabel(item.start_date),items:[]});
     groups.get(key).items.push(item);
   });
-  const columns=[[],[],[]];
-  [...groups.values()].forEach((group,index)=>columns[index%3].push(group));
   const logo=await logoDataUrl();
-  if(logo)doc.addImage(logo,'PNG',12,5,49,8);
-  doc.setTextColor(22,32,42);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('CALENDARIO AGONISTICO '+seasonLabel(),12,23);
-  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(88,104,120);
-  doc.text('Appuntamenti futuri comunicati alla squadra',12,28);
+  let page=1,columnIndex=0;
   const gap=6,left=10,top=36,columnWidth=(width-left*2-gap*2)/3;
-  columns.forEach((column,columnIndex)=>{
-    let y=top,x=left+columnIndex*(columnWidth+gap);
-    column.forEach(group=>{
-      doc.setFillColor(23,105,170);doc.roundedRect(x,y-4,columnWidth,6,1,1,'F');
-      doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.4);
-      doc.text(group.label.toUpperCase(),x+3,y);
-      y+=5;
-      group.items.forEach(item=>{
+  let y=top,x=left;
+  function header(){
+    if(logo)doc.addImage(logo,'PNG',12,5,49,8);
+    doc.setTextColor(22,32,42);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('CALENDARIO AGONISTICO '+seasonLabel(),12,23);
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(88,104,120);
+    doc.text('Appuntamenti passati e futuri comunicati alla squadra',12,28);
+  }
+  function footer(){
+    doc.setTextColor(100,110,120);doc.setFontSize(6.5);
+    doc.text('Calendario Juvenilia · pagina '+page,width-12,height-5,{align:'right'});
+  }
+  function advanceColumn(){
+    if(++columnIndex===3){footer();doc.addPage();page++;columnIndex=0;header();}
+    x=left+columnIndex*(columnWidth+gap);y=top;
+  }
+  function monthHeading(label){
+    doc.setFillColor(23,105,170);doc.roundedRect(x,y-4,columnWidth,6,1,1,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(7.4);
+    doc.text(label.toUpperCase(),x+3,y);y+=5;
+  }
+  header();
+  for(const group of groups.values()){
+    let first=true;
+    for(const item of group.items){
         const kind=typeInfo(item.event_type),color=pdfColor(kind.key),dateInfo=dateParts(item);
         const title=doc.splitTextToSize(String(item.title||'Gara'),columnWidth-30).slice(0,2);
         const details=doc.splitTextToSize([item.event_type,item.location].filter(Boolean).join(' · '),columnWidth-30).slice(0,1);
         const notes=[item.categories?.length?'Categorie: '+item.categories.join(', '):'',String(item.notes||'').trim()].filter(Boolean).join(' · ');
         const noteLines=notes?doc.splitTextToSize(notes,columnWidth-30).slice(0,3):[];
         const rowHeight=Math.max(12,6+title.length*3.1+(details.length?2.8:0)+noteLines.length*2.6);
-        if(y+rowHeight>height-10)return;
+        if(y+rowHeight+(first?5:0)>height-10){advanceColumn();monthHeading(group.label);}
+        else if(first)monthHeading(group.label);
+        first=false;
         doc.setFillColor(247,249,251);doc.roundedRect(x,y-2,columnWidth,rowHeight,1,1,'F');
         doc.setFillColor(...color);doc.roundedRect(x,y-2,3.2,rowHeight,1,1,'F');
         doc.setTextColor(22,32,42);doc.setFont('helvetica','bold');doc.setFontSize(7.2);
@@ -202,12 +210,10 @@ async function downloadCalendarPdf(){
         if(details.length){doc.setFont('helvetica','normal');doc.setFontSize(5.8);doc.setTextColor(88,104,120);doc.text(details,x+24,y+2.3+title.length*3.1);}
         if(noteLines.length){doc.setFont('helvetica','normal');doc.setFontSize(5.5);doc.setTextColor(88,104,120);doc.text(noteLines,x+24,y+2.3+title.length*3.1+(details.length?2.8:0));}
         y+=rowHeight+2;
-      });
-      y+=3;
-    });
-  });
-  doc.setTextColor(100,110,120);doc.setFontSize(6.5);
-  doc.text('Calendario Juvenilia · pagina unica A4 orizzontale',width-12,height-5,{align:'right'});
+    }
+    y+=3;
+  }
+  footer();
   doc.save('Calendario_Juvenilia_'+seasonLabel().replace('/','-')+'.pdf');
 }
 

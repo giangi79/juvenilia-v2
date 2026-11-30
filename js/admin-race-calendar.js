@@ -44,13 +44,12 @@ async function loadCalendar(){
   host.innerHTML='<p class="muted">Caricamento appuntamenti…</p>';
   const {data,error}=await db.from('v2_race_calendar').select('*').order('start_date',{ascending:true});
   if(error){host.innerHTML='<p class="error">Non è stato possibile caricare il calendario.</p>';toast(error.message);return}
-  const today=new Date(); today.setHours(0,0,0,0);
-  const upcoming=(data||[]).filter(item=>parseDate(item.end_date||item.start_date)>=today);
+  const allEntries=data||[];
   host.replaceChildren();
-  if(!upcoming.length){host.innerHTML='<p class="muted">Non hai ancora inserito gare future.</p>';return}
+  if(!allEntries.length){host.innerHTML='<p class="muted">Non hai ancora inserito gare.</p>';return}
   let currentMonth='';
   let monthSection=null;
-  upcoming.forEach(item=>{
+  allEntries.forEach(item=>{
     const month=(item.start_date||'').slice(0,7);
     if(month!==currentMonth||!monthSection){
       currentMonth=month;
