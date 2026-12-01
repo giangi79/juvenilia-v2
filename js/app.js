@@ -46,15 +46,20 @@ async function showJuveniliaResults(event,panel,button){
     if(!athletes.length){status.textContent='I risultati degli atleti Juvenilia non sono ancora stati importati.';panel.append(status);return}
     const heading=document.createElement('h3');heading.textContent='Risultati Juvenilia · '+athletes.length+' atleti';panel.append(heading);
     for(const athlete of athletes){
-      const card=document.createElement('article');card.className='notice-athlete-card';
-      const name=document.createElement('strong');name.textContent=athlete.athlete_name;card.append(name);
+      const card=document.createElement('details');card.className='notice-athlete-card';
+      const name=document.createElement('summary');name.textContent=athlete.athlete_name;card.append(name);
+      const body=document.createElement('div');body.className='notice-athlete-body';
       for(const row of athlete.results){
         const result=document.createElement('div');result.className='notice-athlete-result';
-        const label=document.createElement('span');label.textContent=row.page_title||'Prova';
-        const value=document.createElement('strong');value.textContent=row.result_text||'Risultato disponibile';
-        result.append(label,value);card.append(result);
+        const raw=String(row.page_title||'Prova').trim();
+        const match=raw.match(/\s*[-–—:]?\s*(CLASSIFICA\s+FINALE)\s*$/i);
+        const label=document.createElement('strong');label.className='notice-race-name';label.textContent=match?raw.slice(0,match.index).trim()||'Prova':raw;
+        const line=document.createElement('div');line.className='notice-race-position';
+        const caption=document.createElement('span');caption.textContent=match?'Classifica finale':'Risultato';
+        const value=document.createElement('strong');value.textContent=String(row.result_text||'Risultato disponibile').replace(/(\d+)\s+°/g,'$1°');
+        line.append(caption,value);result.append(label,line);body.append(result);
       }
-      panel.append(card);
+      card.append(body);panel.append(card);
     }
   }catch{status.textContent='Risultati non disponibili. Riprova tra poco.';panel.replaceChildren(status)}
   finally{button.disabled=false}
