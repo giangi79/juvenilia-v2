@@ -31,6 +31,35 @@ async function loadEvents(){
   if(error){showFatal(error.message);return}
   renderEventList(Array.isArray(data)?data:[]);
 }
+async function showJuveniliaResults(event,panel,button){
+  if(!panel.hidden){panel.hidden=true;button.setAttribute('aria-expanded','false');return}
+  panel.hidden=false;button.setAttribute('aria-expanded','true');
+  panel.replaceChildren();
+  const status=document.createElement('p');status.textContent='Caricamento risultati Juvenilia…';panel.append(status);
+  button.disabled=true;
+  try{
+    const {data,error}=await db.rpc('v2_get_public_history_results');
+    if(error)throw error;
+    const athletes=(Array.isArray(data)?data:[]).filter(row=>String(row.event_id)===String(event.id)&&Array.isArray(row.results)&&row.results.length)
+      .sort((a,b)=>String(a.athlete_name).localeCompare(String(b.athlete_name),'it'));
+    panel.replaceChildren();
+    if(!athletes.length){status.textContent='I risultati degli atleti Juvenilia non sono ancora stati importati.';panel.append(status);return}
+    const heading=document.createElement('h3');heading.textContent='Risultati Juvenilia · '+athletes.length+' atleti';panel.append(heading);
+    for(const athlete of athletes){
+      const card=document.createElement('article');card.className='notice-athlete-card';
+      const name=document.createElement('strong');name.textContent=athlete.athlete_name;card.append(name);
+      for(const row of athlete.results){
+        const result=document.createElement('div');result.className='notice-athlete-result';
+        const label=document.createElement('span');label.textContent=row.page_title||'Prova';
+        const value=document.createElement('strong');value.textContent=row.result_text||'Risultato disponibile';
+        result.append(label,value);card.append(result);
+      }
+      panel.append(card);
+    }
+  }catch{status.textContent='Risultati non disponibili. Riprova tra poco.';panel.replaceChildren(status)}
+  finally{button.disabled=false}
+}
+
 function renderResultsNotices(list,events){
   const recent=events.filter(e=>{
     if(!e.results_notice_until||Date.parse(e.results_notice_until)<=Date.now())return false;
@@ -46,8 +75,12 @@ function renderResultsNotices(list,events){
     const badge=document.createElement('span');badge.className='results-notice-badge';badge.textContent='NOVITÀ';
     const title=document.createElement('strong');title.textContent=event.title||event.name||'Gara';
     label.append(badge,title);
-    const link=document.createElement('a');link.href=event.recent_results_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consulta risultati';
-    row.append(label,link);box.append(row);
+    const link=document.createElement('a');link.href=event.recent_results_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Tutti i risultati';
+    const actions=document.createElement('div');actions.className='results-notice-actions';
+    const button=document.createElement('button');button.type='button';button.textContent='Risultati Juvenilia';button.setAttribute('aria-expanded','false');
+    const panel=document.createElement('div');panel.className='notice-athlete-panel';panel.hidden=true;
+    button.onclick=()=>showJuveniliaResults(event,panel,button);
+    actions.append(link,button);row.append(label,actions,panel);box.append(row);
     const remaining=Date.parse(event.results_notice_until)-Date.now();
     setTimeout(()=>{row.remove();if(!box.querySelector('.results-notice-row'))box.remove()},Math.max(0,remaining));
   }
