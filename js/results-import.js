@@ -59,6 +59,26 @@ async function saveLink(showToast=true){
   return true;
 }
 
+async function resetLink(){
+  const id=eventId();
+  if(!id)return toast('Seleziona una gara');
+  if(!confirm('Eliminare il link dei risultati di questa gara? I risultati già importati resteranno salvati.'))return;
+  const button=$('resetResultsUrlBtn');
+  button.disabled=true;
+  try{
+    const {error}=await db.from('v2_events').update({results_url:null}).eq('id',id);
+    if(error){toast(error.message);return}
+    if(eventId()===id){
+      $('eventResultsUrl').value='';
+      analysis=null;
+      $('resultsImportPreview').classList.add('hidden');
+      $('saveAnalyzedResultsBtn').classList.add('hidden');
+      $('resultsImportStatus').textContent='';
+    }
+    toast('Link risultati eliminato');
+  }finally{button.disabled=false}
+}
+
 function stat(label,value){
   const box=document.createElement('div'),strong=document.createElement('strong'),span=document.createElement('span');
   strong.textContent=String(value);span.textContent=label;box.append(strong,span);return box;
@@ -176,6 +196,7 @@ async function showSavedResults(){
 }
 
 $('saveResultsUrlBtn')?.addEventListener('click',()=>saveLink(true));
+$('resetResultsUrlBtn')?.addEventListener('click',resetLink);
 $('analyzeResultsBtn')?.addEventListener('click',analyze);
 $('saveAnalyzedResultsBtn')?.addEventListener('click',saveAnalysis);
 $('showSavedResultsBtn')?.addEventListener('click',showSavedResults);
