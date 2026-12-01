@@ -31,6 +31,29 @@ async function loadEvents(){
   if(error){showFatal(error.message);return}
   renderEventList(Array.isArray(data)?data:[]);
 }
+function renderResultsNotices(list,events){
+  const recent=events.filter(e=>{
+    if(!e.results_notice_until||Date.parse(e.results_notice_until)<=Date.now())return false;
+    try{return new URL(e.recent_results_url).protocol==='https:'}catch{return false}
+  }).sort((a,b)=>Date.parse(b.results_notice_until)-Date.parse(a.results_notice_until));
+  if(!recent.length)return;
+  const box=document.createElement('section');
+  box.className='results-notices';box.setAttribute('aria-label','Nuovi risultati');
+  const heading=document.createElement('h2');heading.textContent='🏆 Nuovi risultati disponibili';box.append(heading);
+  for(const event of recent){
+    const row=document.createElement('article');row.className='results-notice-row';
+    const label=document.createElement('div');
+    const badge=document.createElement('span');badge.className='results-notice-badge';badge.textContent='NOVITÀ';
+    const title=document.createElement('strong');title.textContent=event.title||event.name||'Gara';
+    label.append(badge,title);
+    const link=document.createElement('a');link.href=event.recent_results_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consulta risultati';
+    row.append(label,link);box.append(row);
+    const remaining=Date.parse(event.results_notice_until)-Date.now();
+    setTimeout(()=>{row.remove();if(!box.querySelector('.results-notice-row'))box.remove()},Math.max(0,remaining));
+  }
+  list.append(box);
+}
+
 function renderEventList(events){
   posterRequest++;renderPublicPoster(null);
   const list=document.getElementById('eventsList');list.replaceChildren();
@@ -90,6 +113,7 @@ function renderEventList(events){
     }
     list.append(section);
   };
+  renderResultsNotices(list,events);
   addSection('Gare in programma',open,false);
   addSection('Gare concluse',expired,true);
   goTop();
