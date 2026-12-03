@@ -104,7 +104,7 @@
 @media(max-width:600px){.results-notice-row .results-notice-actions{display:grid;grid-template-columns:1fr 1fr}.results-notice-actions button{min-width:0}}
 </style>
 <link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
-.christmas-garland,.christmas-ornaments{display:none}
+.christmas-garland{display:none}
 .site-christmas{
   --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
 }
@@ -129,28 +129,24 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
   background-size:81px 26px,81px 26px,81px 26px,auto;
   box-shadow:inset 0 -2px #c79548;
 }
-.site-christmas .christmas-ornaments{
-  display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,3vw,2.1rem);
-  box-sizing:border-box;width:min(94%,760px);margin:14px auto 18px;padding:12px clamp(8px,2vw,24px);
-  border:2px solid #f4c268;border-radius:20px;
-  background:radial-gradient(circle at 16% 100%,#e65b5666,transparent 42%),
-    radial-gradient(circle at 89% 0%,#f6c05440,transparent 37%),linear-gradient(112deg,#9b2034,#682335 40%,#114f38 76%);
-  box-shadow:0 6px 20px #25101555,inset 0 0 0 3px #ffffff18;
-  text-align:center;
+.christmas-snowman{display:none}
+.site-christmas .christmas-snowman{
+  display:block;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:5;pointer-events:none;user-select:none;font-size:clamp(2rem,6vw,4rem);
+  line-height:1.15;transform-origin:50% 95%;filter:drop-shadow(0 3px 4px #0e26396b);
+  animation:christmas-snowman-sway 4.8s ease-in-out infinite;
 }
-.christmas-scene{font-size:clamp(1.6rem,6vw,3.8rem);line-height:1.15;filter:drop-shadow(0 3px 4px #160c1880);flex-shrink:0}
-.christmas-scene-small{font-size:clamp(1rem,3.3vw,2rem)}
-.christmas-greeting{min-width:0;color:#ffefb5;font-family:Georgia,serif;font-size:clamp(1.45rem,5vw,3.2rem);font-weight:700;line-height:1.02;text-shadow:0 2px 3px #29120f;margin:0}
-@media(max-width:480px){.site-christmas .christmas-ornaments{gap:7px}.christmas-scene-small{display:none}}
+@keyframes christmas-snowman-sway{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  35%{transform:translateY(-5px) rotate(7deg)}
+  62%{transform:translateY(-1px) rotate(-2deg)}
+}
+@media(prefers-reduced-motion:reduce){.site-christmas .christmas-snowman{animation:none}}
 </style></head><body>
 <div class="christmas-garland" aria-hidden="true"></div>
 
 <div class="juvenilia-brand"><div class="juvenilia-brand-inner"><img src="assets/juvenilia-logo-orizzontale.png" alt="Polisportiva Juvenilia"><div class="juvenilia-brand-copy"><span class="juvenilia-kicker">Pattinaggio corsa</span><strong>Gare e iscrizioni</strong></div></div><div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<header class="hero"><div><div class="eyebrow">JUVENILIA RACING TEAM</div><h1 id="eventTitle" class="competizioni-title"><span>COMPETIZIONI</span> <strong>JUVENILIA</strong></h1><p id="eventDescription">Seleziona una gara per visualizzare le iscrizioni.</p></div><div class="hero-actions"><button id="openPublicHistory" class="admin-link public-history-open" type="button"><i class="fas fa-clock-rotate-left"></i> Storico</button><button id="openRaceCalendar" class="admin-link" type="button"><i class="fas fa-calendar-days"></i> Calendario gare</button><a class="admin-link" href="admin.html"><i class="fas fa-gear"></i> Area Admin</a></div></header><section class="christmas-ornaments" aria-label="Auguri di Natale">
-  <span class="christmas-scene" aria-hidden="true">🎄<span class="christmas-scene-small">🎁</span></span>
-  <div class="christmas-greeting">Buon Natale, Juvenilia!</div>
-  <span class="christmas-scene" aria-hidden="true"><span class="christmas-scene-small">✨</span>⛄</span>
-</section>
+<header class="hero"><div><div class="eyebrow">JUVENILIA RACING TEAM</div><h1 id="eventTitle" class="competizioni-title"><span>COMPETIZIONI</span> <strong>JUVENILIA</strong></h1><p id="eventDescription">Seleziona una gara per visualizzare le iscrizioni.</p></div><div class="hero-actions"><button id="openPublicHistory" class="admin-link public-history-open" type="button"><i class="fas fa-clock-rotate-left"></i> Storico</button><button id="openRaceCalendar" class="admin-link" type="button"><i class="fas fa-calendar-days"></i> Calendario gare</button><a class="admin-link" href="admin.html"><i class="fas fa-gear"></i> Area Admin</a></div></header>
 <main class="container"><section id="message" class="message hidden"></section><section id="publicHistoryView" class="public-history-view hidden" aria-labelledby="publicHistoryTitle"><div class="public-history-heading"><button id="closePublicHistory" class="back-events" type="button"><i class="fas fa-arrow-left"></i> Torna alle gare</button><span class="section-kicker">ARCHIVIO PUBBLICO</span><h2 id="publicHistoryTitle">Storico Juvenilia</h2><p>Gare, partecipazioni e statistiche della squadra.</p></div><div id="publicHistorySummary" class="public-history-summary"></div><div class="history-switcher public-history-tabs"><button id="publicHistoryEventsBtn" class="active" type="button">Gare</button><button id="publicHistoryAthletesBtn" type="button">Atleti</button></div><section id="publicHistoryEventsPanel"><div class="history-toolbar"><input id="publicHistoryEventSearch" type="search" placeholder="Cerca una gara..."><select id="publicHistoryEventFilter"><option value="all">Tutte</option><option value="published">Aperte</option><option value="archived">Archiviate</option></select></div><div id="publicHistoryEvents" class="public-history-grid"></div></section><section id="publicHistoryAthletesPanel" class="hidden"><div class="history-toolbar"><input id="publicHistoryAthleteSearch" type="search" placeholder="Cerca atleta..."><select id="publicHistoryAthleteCategory"><option value="all">Tutte le categorie</option></select></div><div class="table-wrap history-table-wrap"><table class="history-table"><thead><tr><th>Atleta</th><th>Categoria</th><th>Gare</th><th>Partecipate</th><th>Non partecipate</th><th>In attesa</th><th>Presenza</th><th>Ultima gara partecipata</th></tr></thead><tbody id="publicHistoryAthletes"></tbody></table></div></section></section><section id="raceCalendarView" class="race-calendar-view hidden" aria-labelledby="raceCalendarTitle"><div class="race-calendar-heading"><div><button id="closeRaceCalendar" class="back-events" type="button"><i class="fas fa-arrow-left"></i> Torna alle gare</button><span class="section-kicker">PROGRAMMAZIONE</span><h2 id="raceCalendarTitle">Calendario gare</h2><p class="muted">Appuntamenti futuri comunicati alla squadra. Le iscrizioni verranno create quando la gara sarà confermata.</p><button id="downloadRaceCalendar" type="button" class="secondary"><i class="fas fa-file-pdf"></i> Scarica calendario PDF</button></div></div><section class="season-calendar-panel card"><h3 id="raceCalendarSeasonTitle" class="season-calendar-title"></h3><div id="raceCalendarSeason" class="season-calendar-grid"></div></section></section><section id="eventsList" class="event-list"></section><div id="eventView" class="hidden"><section class="event-dashboard"><div class="event-dashboard-main"><div id="eventHeadGrid" class="event-head-grid"><div class="event-overview-card"><div class="event-overview-topline"><div class="event-overview-label">PANORAMICA GARA</div><div id="heroCountdown" class="overview-countdown hidden" aria-live="polite"></div></div><div id="eventQuickMeta" class="event-quick-meta"></div><div id="eventProgress" class="event-progress"></div></div><section id="eventPosterBox" class="event-poster-box hidden"></section></div><section id="eventLocationBox" class="card event-location-card hidden"></section><section id="confirmedSection" class="card hidden"><div class="section-kicker">RIEPILOGO</div><h2>Partecipanti confermati</h2><div id="confirmed"></div></section><section id="infoBox" class="card event-info-card hidden"></section><section id="raceDaysBox" class="card hidden"></section></div></section><section id="categoryDeadlinesBox" class="card hidden"></section><section id="documentsBox" class="card hidden documents-top"></section><section class="registrations-heading"><div><span class="section-kicker">ISCRIZIONI ATLETI</span><h2>Conferma la partecipazione</h2><p>Seleziona l'atleta, controlla la scadenza e indica la partecipazione alla gara.</p></div></section><section class="toolbar card"><div class="search-field-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca atleta o categoria…"></div><select id="categoryFilter"><option value="">Tutte le categorie</option></select></section><section class="stats" id="stats"></section><div class="registration-table-head"><button id="sortByName" class="registration-sort-head active" type="button" data-sort="name" aria-pressed="true" title="Ordina per nome"><span><i class="fas fa-user"></i> ATLETA</span><i class="fas fa-arrow-down-a-z sort-indicator" aria-hidden="true"></i></button><button id="sortByCategory" class="registration-sort-head" type="button" data-sort="category" aria-pressed="false" title="Ordina per categoria"><span><i class="fas fa-medal"></i> CATEGORIA</span><i class="fas fa-sort sort-indicator" aria-hidden="true"></i></button><div><i class="fas fa-check"></i> PARTECIPA</div><div><i class="fas fa-xmark"></i> NON PARTECIPA</div></div><section id="registrations" class="athlete-grid"></section><section class="event-bottom-grid"><section id="paymentBox" class="card hidden"></section></section></div></main>
 <dialog id="eventPosterDialog" class="poster-dialog" aria-label="Locandina della gara"><div class="poster-dialog-head"><strong>Locandina della gara</strong><button id="closeEventPoster" type="button" class="secondary">Chiudi ✕</button></div><img id="eventPosterFull" alt=""></dialog>
 <div id="celebrationEffect" class="celebration-effect hidden" aria-hidden="true"><div class="celebration-speed-lines" aria-hidden="true"></div><div class="racing-track" aria-hidden="true"><span></span><span></span><span></span></div><div class="racing-skater" aria-hidden="true"><div class="racing-wind"><i></i><i></i><i></i></div><div class="celebration-skate">🛼</div></div><div class="celebration-content"><div class="finish-flag" aria-hidden="true">🏁</div><div class="celebration-kicker">JUVENILIA RACING TEAM</div><div class="celebration-title">ISCRITTO!</div><div class="celebration-subtitle"><i class="fas fa-circle-check"></i> Pronto per la gara!</div></div></div><button id="scrollTopBtn" class="scroll-top-btn visible" type="button" aria-label="Torna in alto"><i class="fas fa-arrow-up"></i></button><button id="scrollBottomBtn" class="scroll-bottom-btn" type="button" aria-label="Vai in fondo alla pagina"><i class="fas fa-arrow-down"></i></button><div id="toast" class="toast"></div>
@@ -191,4 +187,5 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
  }
  schedule();
 })();
-</script><script type="module" src="js/site-snow.js?v=4"></script></body></html>
+</script><script type="module" src="js/site-snow.js?v=4"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
+</body></html>
