@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="it">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('juvenilia:christmas-theme') === 'on') {
+        document.documentElement.classList.add('site-christmas');
+      }
+    } catch {
+      // The theme will be loaded from Supabase if storage is unavailable.
+    }
+  </script>
   <meta name="theme-color" content="#0b4f8a"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Juvenilia Racing Team - Admin</title>
   <link rel="icon" href="assets/icons/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192.png"><link rel="manifest" href="site.webmanifest">
@@ -31,12 +40,12 @@
 #tab-event .admin-poster-card p,#tab-event .admin-poster-card .muted{color:#d8e9f4!important;opacity:1!important}
 #tab-event .admin-poster-card input[type=file]{color:#fff}
 #tab-event .admin-poster-card button:disabled{background:#526b7c!important;color:#f0f5f8!important;opacity:1}
-</style><link rel="stylesheet" href="css/fisr-import.css?v=12"><link rel="stylesheet" href="css/site-snow.css?v=5"><style id="site-christmas-style">
+</style><link rel="stylesheet" href="css/fisr-import.css?v=12"><link rel="stylesheet" href="css/site-snow.css?v=6"><style id="site-christmas-style">
 .christmas-garland{display:none}
 .site-christmas{
   --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
 }
-body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
+:is(html.site-christmas body,body.site-christmas) header.hero,:is(html.site-christmas body,body.site-christmas) header.head,:is(html.site-christmas body,body.site-christmas) > main > h1{
   color:#fff;
   background:radial-gradient(ellipse at 18% 0%,#3a9167 0%,transparent 55%),
              linear-gradient(115deg,#10392d,#166447 52%,#952a38)!important;
@@ -214,5 +223,5 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
 #tab-registrations .registration-view>summary::before{content:"▸";display:inline-block}
 #tab-registrations .registration-view[open]>summary::before{content:"▾"}
 #tab-registrations .registration-view .registrations-control-panel{margin-top:8px}
-</style><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=5"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
+</style><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=6"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
 </body></html>
