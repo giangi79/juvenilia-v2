@@ -10,6 +10,7 @@
   to{transform:translate(var(--drift),calc(100vh + 24px))}
 }
 .site-snow-bank{
+  position:fixed;inset:auto 0 0;z-index:4;
   height:19px;pointer-events:none;
   background:radial-gradient(ellipse at 50% 100%,#f6fcff 67%,transparent 71%) 0 100%/101px 17px repeat-x,
              radial-gradient(ellipse at 50% 100%,#cfe8f9 68%,transparent 71%) 38px 100%/139px 19px repeat-x,
