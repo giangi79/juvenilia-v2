@@ -31,7 +31,48 @@
 #tab-event .admin-poster-card p,#tab-event .admin-poster-card .muted{color:#d8e9f4!important;opacity:1!important}
 #tab-event .admin-poster-card input[type=file]{color:#fff}
 #tab-event .admin-poster-card button:disabled{background:#526b7c!important;color:#f0f5f8!important;opacity:1}
-</style><link rel="stylesheet" href="css/fisr-import.css?v=12"><link rel="stylesheet" href="css/site-snow.css?v=2"><link rel="stylesheet" href="css/site-christmas.css?v=1"></head>
+</style><link rel="stylesheet" href="css/fisr-import.css?v=12"><link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
+.christmas-garland,.christmas-ornaments{display:none}
+.site-christmas{
+  --gradient-racing:linear-gradient(90deg,#23634f,#d35d5a,#ffd68e,#23634f);
+}
+body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
+  background:linear-gradient(120deg,#153f35,#27654c 60%,#73343e)!important;
+  color:#fff;
+}
+.site-christmas .event-list-month-heading,
+.site-christmas .admin-calendar-month-heading{
+  background:#235346!important;
+  border-left-color:#e4bb77!important;
+}
+.site-christmas .results-notices{
+  background:linear-gradient(130deg,#235346,#153b36);
+  border-color:#e4bb77;
+}
+.site-christmas .christmas-garland{
+  display:block!important;
+  height:18px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 9px 5px,#ffe296 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 29px 6px,#ff9b9b 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 49px 5px,#9fe5bc 0 2px,transparent 4px) repeat-x,
+    linear-gradient(#1a493d,#14372e);
+  background-size:60px 14px,60px 14px,60px 14px,100% 100%;
+}
+.site-christmas .christmas-ornaments{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.65rem,3vw,1.4rem);
+  margin:.6rem auto 1rem;
+  font-size:clamp(1.35rem,4vw,2rem);
+  line-height:1.35;
+  pointer-events:none;
+  user-select:none;
+}
+.site-christmas .christmas-ornaments span:nth-child(2){font-size:1.25em}
+</style></head>
 <body>
 <div class="christmas-garland" aria-hidden="true"></div>
 <div class="juvenilia-brand"><div class="juvenilia-brand-inner"><img src="assets/juvenilia-logo-orizzontale.png" alt="Polisportiva Juvenilia"><div class="juvenilia-brand-copy"><span class="juvenilia-kicker">Pattinaggio corsa</span><strong>Area amministrazione</strong></div></div><div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -140,4 +181,4 @@
 #tab-registrations .registration-view>summary::before{content:"▸";display:inline-block}
 #tab-registrations .registration-view[open]>summary::before{content:"▾"}
 #tab-registrations .registration-view .registrations-control-panel{margin-top:8px}
-</style><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=3"></script></body></html>
+</style><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=4"></script></body></html>

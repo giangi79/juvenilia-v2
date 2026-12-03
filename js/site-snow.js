@@ -37,11 +37,12 @@ let reading = false, saving = false;
 
 function applySettings(data) {
   settings = data;
+  const christmasEnabled = data.christmas_enabled === true;
+  document.body.classList.toggle('site-christmas', christmasEnabled);
   applySnow(data.enabled);
-  document.body.classList.toggle('site-christmas', data.christmas_enabled);
   for (const [button, label, value] of [
     [control, status, data.enabled],
-    [christmasControl, christmasStatus, data.christmas_enabled]
+    [christmasControl, christmasStatus, christmasEnabled]
   ]) {
     if (!button) continue;
     button.setAttribute('aria-pressed', String(value));

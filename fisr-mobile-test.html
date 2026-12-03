@@ -1,4 +1,45 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juvenilia · Test calendario FISR</title><style>body{margin:0;font:16px system-ui;background:#102c44;color:#f4f8ff}main{max-width:850px;margin:auto;padding:24px}button{background:#3d83ae;color:white;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px}input{padding:12px;border-radius:10px;border:1px solid #9fb3c3;width:100%;box-sizing:border-box;font-size:16px}.item{background:#1b405e;border:1px solid #48708e;border-radius:12px;padding:15px;margin:10px 0}.muted{color:#bdd3e3;font-size:14px}a{color:#9bd7ff}h1{font-size:26px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="css/site-snow.css?v=2"><link rel="stylesheet" href="css/site-christmas.css?v=1"></head><body>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juvenilia · Test calendario FISR</title><style>body{margin:0;font:16px system-ui;background:#102c44;color:#f4f8ff}main{max-width:850px;margin:auto;padding:24px}button{background:#3d83ae;color:white;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px}input{padding:12px;border-radius:10px;border:1px solid #9fb3c3;width:100%;box-sizing:border-box;font-size:16px}.item{background:#1b405e;border:1px solid #48708e;border-radius:12px;padding:15px;margin:10px 0}.muted{color:#bdd3e3;font-size:14px}a{color:#9bd7ff}h1{font-size:26px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
+.christmas-garland,.christmas-ornaments{display:none}
+.site-christmas{
+  --gradient-racing:linear-gradient(90deg,#23634f,#d35d5a,#ffd68e,#23634f);
+}
+body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
+  background:linear-gradient(120deg,#153f35,#27654c 60%,#73343e)!important;
+  color:#fff;
+}
+.site-christmas .event-list-month-heading,
+.site-christmas .admin-calendar-month-heading{
+  background:#235346!important;
+  border-left-color:#e4bb77!important;
+}
+.site-christmas .results-notices{
+  background:linear-gradient(130deg,#235346,#153b36);
+  border-color:#e4bb77;
+}
+.site-christmas .christmas-garland{
+  display:block!important;
+  height:18px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 9px 5px,#ffe296 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 29px 6px,#ff9b9b 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 49px 5px,#9fe5bc 0 2px,transparent 4px) repeat-x,
+    linear-gradient(#1a493d,#14372e);
+  background-size:60px 14px,60px 14px,60px 14px,100% 100%;
+}
+.site-christmas .christmas-ornaments{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.65rem,3vw,1.4rem);
+  margin:.6rem auto 1rem;
+  font-size:clamp(1.35rem,4vw,2rem);
+  line-height:1.35;
+  pointer-events:none;
+  user-select:none;
+}
+.site-christmas .christmas-ornaments span:nth-child(2){font-size:1.25em}
+</style></head><body>
 <div class="christmas-garland" aria-hidden="true"></div><main><h1>Calendario FISR · Prova iPhone</h1><div class="christmas-ornaments" aria-hidden="true"><span>🎁</span><span>🎄</span><span>⛄</span></div><p>Ricerca automatica di trofei e ID. Nessuna gara viene creata.</p><button id="load">Carica calendario FISR</button><button id="authCheck" style="margin-left:8px;background:#526f88">Verifica accesso FISR</button><p id="authResult" class="muted" aria-live="polite"></p><button id="preflight" style="background:#526f88;margin:8px 0">Controlla sessione FISR</button><p id="preflightResult" class="muted" aria-live="polite"></p><section class="item" id="fisrLoginArea" style="margin:16px 0"><h2 style="margin-top:0;font-size:21px">Accesso FISR da iPhone</h2><p class="muted">Apri il login ufficiale FISR e accedi direttamente sul sito federale. Le credenziali non transitano da Juvenilia.</p><a href="https://www.fisr.info/attivita/login.php" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#3d83ae;color:white;text-decoration:none;border-radius:12px;padding:14px;font-weight:700">Apri login ufficiale FISR</a><p class="muted">Dopo l'accesso torna qui. Il collegamento automatico delle prove non è ancora disponibile: Safari non condivide la sessione FISR con Juvenilia.</p></section><section class="item"><h2>Lettura diretta da Safari FISR</h2><p class="muted">Preferito sperimentale: legge solo le prove dalla pagina FISR già autenticata. Non trasmette password, cookie o dati degli atleti.</p><button id="copyFisrShortcut">Copia codice preferito Safari</button><p id="shortcutStatus" class="muted"></p><p class="muted">Su Safari iPhone salva un preferito, poi modifica il suo indirizzo incollando il codice copiato. Apri la pagina iscrizioni del trofeo FISR e tocca il preferito. Non premere Memorizza.</p></section><section class="item" id="htmlImport"><h2 style="margin-top:0;font-size:21px">Anteprima prove da HTML FISR</h2><p class="muted">Carica il file HTML o TXT della risposta FISR già autenticata. L'elaborazione avviene solo sul dispositivo: nessun dato degli atleti viene inviato al server. Nessuna iscrizione viene effettuata.</p><label for="fisrFile" style="display:block;margin-bottom:8px">File risposta FISR (.html o .txt)</label><input id="fisrFile" type="file" accept=".html,.htm,.txt,text/html,text/plain" style="background:white;color:#102c44"><p id="fisrParseStatus" aria-live="polite"></p><div id="fisrPreview" hidden><p id="fisrSummary"></p><div id="fisrRaces"></div><button id="fisrDownload" type="button" style="margin-top:14px">Scarica anteprima JSON (solo prove)</button></div></section><p id="status" aria-live="polite"></p><div id="results" hidden><input id="search" type="search" placeholder="Cerca gara, città o ID"><p id="count"></p><div id="items"></div></div></main><script>
 const endpoint='https://jnfnfszekfstuoiemkgf.supabase.co/functions/v1/fisr-calendar-preview';
 const status=document.getElementById('status'),results=document.getElementById('results'),items=document.getElementById('items'),search=document.getElementById('search'),count=document.getElementById('count');let events=[];
@@ -115,4 +156,4 @@ try{
   history.replaceState(null,'',location.pathname+location.search);
  }
 }catch(e){document.getElementById('fisrParseStatus').textContent='Errore lettura diretta: '+e.message}
-</script><script type="module" src="js/site-snow.js?v=3"></script></body></html>
+</script><script type="module" src="js/site-snow.js?v=4"></script></body></html>
