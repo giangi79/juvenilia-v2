@@ -160,6 +160,46 @@
 }
 .site-christmas .christmas-scene > span:first-child{animation-delay:-1.6s}
 .site-christmas .christmas-scene > span:last-child{animation-delay:-3.2s}
+.site-christmas .christmas-scene > .christmas-santa{
+  position:relative;
+  width:1em;
+  height:1.15em;
+}
+.christmas-santa-head{
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:.62em;
+  font-style:normal;
+  line-height:1;
+}
+.christmas-santa-coat{
+  position:absolute;
+  left:19%;
+  bottom:16%;
+  width:62%;
+  height:45%;
+  border-radius:42% 42% 20% 20%;
+  border-bottom:.07em solid #fff4ea;
+  background:
+    linear-gradient(#ffd36f,#ffd36f) center 67% / 24% 18% no-repeat,
+    linear-gradient(#302022,#302022) center 70% / 100% 24% no-repeat,
+    linear-gradient(110deg,#ff514b,#ac1d28);
+  box-shadow:-.11em .04em 0 -.03em #d82c34,.11em .04em 0 -.03em #bb202c;
+}
+.christmas-santa-coat::before,.christmas-santa-coat::after{
+  content:"";
+  position:absolute;
+  bottom:-.22em;
+  width:.24em;
+  height:.18em;
+  border-radius:.04em .04em .07em .07em;
+  background:#2b2023;
+}
+.christmas-santa-coat::before{left:6%}
+.christmas-santa-coat::after{right:6%}
 @keyframes christmas-snowman-sway{
   0%,100%{transform:translateY(0) rotate(-6deg)}
   35%{transform:translateY(-5px) rotate(7deg)}
@@ -248,6 +288,9 @@
 </script><script type="module" src="js/site-snow.js?v=6"></script><div class="christmas-scene" aria-hidden="true">
   <span class="christmas-companion">🎄</span>
   <span class="christmas-snowman">⛄</span>
-  <span class="christmas-companion">🎅</span>
+  <span class="christmas-companion christmas-santa">
+    <i class="christmas-santa-head">🎅</i>
+    <i class="christmas-santa-coat"></i>
+  </span>
 </div>
 </body></html>
