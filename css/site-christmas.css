@@ -1,0 +1,39 @@
+.christmas-garland,.christmas-ornaments{display:none}
+.site-christmas{
+  --gradient-racing:linear-gradient(90deg,#23634f,#d35d5a,#ffd68e,#23634f);
+}
+.site-christmas .hero,.site-christmas header.head{
+  background:linear-gradient(120deg,#132f36,#1d5147 58%,#663840);
+}
+.site-christmas .event-list-month-heading,
+.site-christmas .admin-calendar-month-heading{
+  background:#235346!important;
+  border-left-color:#e4bb77!important;
+}
+.site-christmas .results-notices{
+  background:linear-gradient(130deg,#235346,#153b36);
+  border-color:#e4bb77;
+}
+.site-christmas .christmas-garland{
+  display:block;
+  height:14px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 9px 5px,#ffe296 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 29px 6px,#ff9b9b 0 2px,transparent 4px) repeat-x,
+    radial-gradient(ellipse at 49px 5px,#9fe5bc 0 2px,transparent 4px) repeat-x,
+    linear-gradient(#1a493d,#14372e);
+  background-size:60px 14px,60px 14px,60px 14px,100% 100%;
+}
+.site-christmas .christmas-ornaments{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.65rem,3vw,1.4rem);
+  margin:.6rem auto 1rem;
+  font-size:clamp(1.05rem,3vw,1.7rem);
+  line-height:1.35;
+  pointer-events:none;
+  user-select:none;
+}
+.site-christmas .christmas-ornaments span:nth-child(2){font-size:1.25em}

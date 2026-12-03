@@ -3,11 +3,9 @@ import { toast } from './ui.js';
 
 const control = document.getElementById('toggleSiteSnow');
 const status = document.getElementById('siteSnowStatus');
-let flakes, bank, enabled;
-let reading = false, saving = false;
+let flakes, bank;
 
 function applySnow(value) {
-  enabled = value;
   if (value && !flakes) {
     flakes = document.createElement('div');
     flakes.className = 'site-snow-flakes';
@@ -30,42 +28,63 @@ function applySnow(value) {
     document.body.append(flakes, bank);
   }
   if (flakes) flakes.hidden = bank.hidden = !value;
-  if (control) {
-    control.setAttribute('aria-pressed', String(value));
-    status.textContent = value ? 'Attivo' : 'Disattivato';
-    control.disabled = false;
+}
+
+const christmasControl = document.getElementById('toggleSiteChristmas');
+const christmasStatus = document.getElementById('siteChristmasStatus');
+let settings;
+let reading = false, saving = false;
+
+function applySettings(data) {
+  settings = data;
+  applySnow(data.enabled);
+  document.body.classList.toggle('site-christmas', data.christmas_enabled);
+  for (const [button, label, value] of [
+    [control, status, data.enabled],
+    [christmasControl, christmasStatus, data.christmas_enabled]
+  ]) {
+    if (!button) continue;
+    button.setAttribute('aria-pressed', String(value));
+    label.textContent = value ? 'Attivo' : 'Disattivato';
+    button.disabled = saving;
   }
 }
 
-async function refreshSnow() {
+async function refreshSettings() {
   if (reading || saving) return;
   reading = true;
   try {
-    const { data, error } = await db.from('v2_site_snow').select('enabled').eq('id', 1).single();
+    const { data, error } = await db.from('v2_site_snow').select('enabled,christmas_enabled').eq('id', 1).single();
     if (error) throw error;
-    applySnow(data.enabled);
+    applySettings(data);
   } catch {
-    if (status && enabled === undefined) status.textContent = 'Impostazione non disponibile';
+    if (!settings) {
+      for (const label of [status, christmasStatus]) {
+        if (label) label.textContent = 'Impostazione non disponibile';
+      }
+    }
   } finally { reading = false; }
 }
 
-control?.addEventListener('click', async () => {
-  if (reading || saving || enabled === undefined) return;
+async function toggleSetting(key, label) {
+  if (reading || saving || !settings) return;
   saving = true;
-  control.disabled = true;
+  for (const button of [control, christmasControl]) if (button) button.disabled = true;
   try {
-    const { data, error } = await db.from('v2_site_snow').update({ enabled: !enabled }).eq('id', 1).select('enabled').single();
+    const { data, error } = await db.from('v2_site_snow').update({ [key]: !settings[key] }).eq('id', 1).select('enabled,christmas_enabled').single();
     if (error) throw error;
-    applySnow(data.enabled);
-    toast(enabled ? 'Effetto neve attivato' : 'Effetto neve disattivato');
+    applySettings(data);
+    toast(label + (data[key] ? ' attivato' : ' disattivato'));
   } catch {
-    toast('Impossibile salvare l’impostazione della neve.');
+    toast('Impossibile salvare l’impostazione.');
   } finally {
     saving = false;
-    control.disabled = false;
+    for (const button of [control, christmasControl]) if (button) button.disabled = false;
   }
-});
+}
 
-refreshSnow();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSnow(); });
-setInterval(() => { if (!document.hidden) refreshSnow(); }, 60000);
+control?.addEventListener('click', () => toggleSetting('enabled', 'Effetto neve'));
+christmasControl?.addEventListener('click', () => toggleSetting('christmas_enabled', 'Tema natalizio'));
+refreshSettings();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshSettings(); });
+setInterval(() => { if (!document.hidden) refreshSettings(); }, 60000);
