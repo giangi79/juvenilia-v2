@@ -159,73 +159,6 @@
   animation:christmas-snowman-sway 4.8s ease-in-out infinite;
 }
 .site-christmas .christmas-scene > span:first-child{animation-delay:-1.6s}
-.site-christmas .christmas-scene > span:last-child{animation-delay:-3.2s}
-.site-christmas .christmas-scene > .christmas-santa{
-  position:relative;
-  width:1em;
-  height:1.15em;
-}
-.christmas-santa-hat{
-  position:absolute;
-  z-index:2;
-  top:2%;
-  left:28%;
-  width:47%;
-  height:22%;
-  border-radius:75% 40% 15% 15%;
-  border-bottom:.07em solid #fff9ee;
-  background:#de2737;
-  transform:rotate(-8deg);
-}
-.christmas-santa-hat::after{
-  content:"";
-  position:absolute;
-  top:-.03em;
-  right:-.06em;
-  width:.12em;
-  height:.12em;
-  border-radius:50%;
-  background:#fff9ee;
-}
-.christmas-santa-head{
-  position:absolute;
-  z-index:1;
-  top:18%;
-  left:29%;
-  width:42%;
-  height:32%;
-  border-radius:37% 37% 50% 50%;
-  background:
-    radial-gradient(circle at 34% 31%,#372521 .025em,transparent .032em),
-    radial-gradient(circle at 66% 31%,#372521 .025em,transparent .032em),
-    radial-gradient(ellipse at 50% 38%,#f8bd94 0 46%,transparent 49%),
-    #fff9ee;
-}
-.christmas-santa-coat{
-  position:absolute;
-  left:19%;
-  bottom:17%;
-  width:62%;
-  height:43%;
-  border-radius:42% 42% 20% 20%;
-  border-bottom:.07em solid #fff4ea;
-  background:
-    linear-gradient(#ffd36f,#ffd36f) center 67% / 24% 18% no-repeat,
-    linear-gradient(#302022,#302022) center 70% / 100% 24% no-repeat,
-    linear-gradient(110deg,#ff514b,#ac1d28);
-  box-shadow:-.11em .04em 0 -.03em #d82c34,.11em .04em 0 -.03em #bb202c;
-}
-.christmas-santa-coat::before,.christmas-santa-coat::after{
-  content:"";
-  position:absolute;
-  bottom:-.22em;
-  width:.24em;
-  height:.18em;
-  border-radius:.04em .04em .07em .07em;
-  background:#2b2023;
-}
-.christmas-santa-coat::before{left:6%}
-.christmas-santa-coat::after{right:6%}
 @keyframes christmas-snowman-sway{
   0%,100%{transform:translateY(0) rotate(-6deg)}
   35%{transform:translateY(-5px) rotate(7deg)}
@@ -314,10 +247,5 @@
 </script><script type="module" src="js/site-snow.js?v=6"></script><div class="christmas-scene" aria-hidden="true">
   <span class="christmas-companion">🎄</span>
   <span class="christmas-snowman">⛄</span>
-  <span class="christmas-companion christmas-santa">
-    <i class="christmas-santa-hat"></i>
-    <i class="christmas-santa-head"></i>
-    <i class="christmas-santa-coat"></i>
-  </span>
 </div>
 </body></html>
