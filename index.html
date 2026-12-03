@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="it">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('juvenilia:christmas-theme') === 'on') {
+        document.documentElement.classList.add('site-christmas');
+      }
+    } catch {
+      // The theme will be loaded from Supabase if storage is unavailable.
+    }
+  </script>
   <meta name="theme-color" content="#0b4f8a"><meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Juvenilia Racing Team - Iscrizioni</title>
   <link rel="icon" href="assets/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon.32.png"><link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png"><link rel="apple-touch-icon" sizes="192x192" href="assets/icons/icon-192.png"><link rel="manifest" href="site.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Juvenilia Gare">
@@ -103,12 +112,12 @@
 .notice-race-position strong{white-space:nowrap;flex-shrink:0;color:#ffdc70!important;font-size:1.05rem}
 @media(max-width:600px){.results-notice-row .results-notice-actions{display:grid;grid-template-columns:1fr 1fr}.results-notice-actions button{min-width:0}}
 </style>
-<link rel="stylesheet" href="css/site-snow.css?v=5"><style id="site-christmas-style">
+<link rel="stylesheet" href="css/site-snow.css?v=6"><style id="site-christmas-style">
 .christmas-garland{display:none}
 .site-christmas{
   --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
 }
-body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
+:is(html.site-christmas body,body.site-christmas) header.hero,:is(html.site-christmas body,body.site-christmas) header.head,:is(html.site-christmas body,body.site-christmas) > main > h1{
   color:#fff;
   background:radial-gradient(ellipse at 18% 0%,#3a9167 0%,transparent 55%),
              linear-gradient(115deg,#10392d,#166447 52%,#952a38)!important;
@@ -221,5 +230,5 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
  }
  schedule();
 })();
-</script><script type="module" src="js/site-snow.js?v=5"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
+</script><script type="module" src="js/site-snow.js?v=6"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
 </body></html>
