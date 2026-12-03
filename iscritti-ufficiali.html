@@ -42,46 +42,48 @@ body{margin:0;background:#14283d;color:#eef7ff;font-family:system-ui,sans-serif}
 </style><style>.filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto!important}@media(max-width:600px){.sticky-controls .filters{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sticky-controls .filters label:nth-child(4){grid-column:span 2}.sticky-controls .reset-filters{grid-column:3}}</style><link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
 .christmas-garland,.christmas-ornaments{display:none}
 .site-christmas{
-  --gradient-racing:linear-gradient(90deg,#23634f,#d35d5a,#ffd68e,#23634f);
+  --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
 }
 body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
-  background:linear-gradient(120deg,#153f35,#27654c 60%,#73343e)!important;
   color:#fff;
+  background:radial-gradient(ellipse at 18% 0%,#3a9167 0%,transparent 55%),
+             linear-gradient(115deg,#10392d,#166447 52%,#952a38)!important;
 }
-.site-christmas .event-list-month-heading,
-.site-christmas .admin-calendar-month-heading{
-  background:#235346!important;
-  border-left-color:#e4bb77!important;
+.site-christmas .event-list-month-heading,.site-christmas .admin-calendar-month-heading{
+  background:#155740!important;border-left-color:#ffce65!important;
 }
 .site-christmas .results-notices{
-  background:linear-gradient(130deg,#235346,#153b36);
-  border-color:#e4bb77;
+  background:linear-gradient(130deg,#235840,#15372d);border-color:#ffce65;
 }
 .site-christmas .christmas-garland{
-  display:block!important;
-  height:18px;
-  pointer-events:none;
+  display:block;height:26px;pointer-events:none;
   background:
-    radial-gradient(ellipse at 9px 5px,#ffe296 0 2px,transparent 4px) repeat-x,
-    radial-gradient(ellipse at 29px 6px,#ff9b9b 0 2px,transparent 4px) repeat-x,
-    radial-gradient(ellipse at 49px 5px,#9fe5bc 0 2px,transparent 4px) repeat-x,
-    linear-gradient(#1a493d,#14372e);
-  background-size:60px 14px,60px 14px,60px 14px,100% 100%;
+    radial-gradient(circle at 12px 12px,#fff 0 1px,#ffd76c 2px 4px,#ffc44d55 5px,transparent 11px),
+    radial-gradient(circle at 39px 15px,#fff 0 1px,#ff6372 2px 4px,#ff5a6755 5px,transparent 11px),
+    radial-gradient(circle at 66px 11px,#fff 0 1px,#9df4b5 2px 4px,#49ef8655 5px,transparent 11px),
+    repeating-linear-gradient(108deg,#14392c 0 8px,#1c503b 8px 14px,#153d30 14px 21px);
+  background-size:81px 26px,81px 26px,81px 26px,auto;
+  box-shadow:inset 0 -2px #c79548;
 }
 .site-christmas .christmas-ornaments{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(.65rem,3vw,1.4rem);
-  margin:.6rem auto 1rem;
-  font-size:clamp(1.35rem,4vw,2rem);
-  line-height:1.35;
-  pointer-events:none;
-  user-select:none;
+  display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,3vw,2.1rem);
+  box-sizing:border-box;width:min(94%,760px);margin:14px auto 18px;padding:12px clamp(8px,2vw,24px);
+  border:2px solid #f4c268;border-radius:20px;
+  background:radial-gradient(circle at 16% 100%,#e65b5666,transparent 42%),
+    radial-gradient(circle at 89% 0%,#f6c05440,transparent 37%),linear-gradient(112deg,#9b2034,#682335 40%,#114f38 76%);
+  box-shadow:0 6px 20px #25101555,inset 0 0 0 3px #ffffff18;
+  text-align:center;
 }
-.site-christmas .christmas-ornaments span:nth-child(2){font-size:1.25em}
+.christmas-scene{font-size:clamp(1.6rem,6vw,3.8rem);line-height:1.15;filter:drop-shadow(0 3px 4px #160c1880);flex-shrink:0}
+.christmas-scene-small{font-size:clamp(1rem,3.3vw,2rem)}
+.christmas-greeting{min-width:0;color:#ffefb5;font-family:Georgia,serif;font-size:clamp(1.45rem,5vw,3.2rem);font-weight:700;line-height:1.02;text-shadow:0 2px 3px #29120f;margin:0}
+@media(max-width:480px){.site-christmas .christmas-ornaments{gap:7px}.christmas-scene-small{display:none}}
 </style></head><body>
-<div class="christmas-garland" aria-hidden="true"></div><main class="wrap"><div id="stickySpacer" aria-hidden="true"></div><div class="sticky-controls"><header class="head"><img src="assets/juvenilia-logo-orizzontale.png" alt="Polisportiva Juvenilia"><h1>Iscritti alla gara</h1><p id="race"></p></header><div class="christmas-ornaments" aria-hidden="true"><span>🎁</span><span>🎄</span><span>⛄</span></div><nav class="nav"><a href="index.html">← Torna alle gare</a><button id="cat">Per categoria</button><button id="club">Per società</button><a id="source" class="source" target="_blank" rel="noopener noreferrer">Pagina ufficiale ↗</a></nav><input id="search" class="search" type="search" placeholder="Cerca atleta, società o categoria…" aria-label="Cerca iscritti"><div class="filters"><label>Categoria<select id="categoryFilter"><option value="">Tutte le categorie</option></select></label><label>Sesso<select id="genderFilter"><option value="">Tutti</option><option value="F">Femmine</option><option value="M">Maschi</option></select></label><label>Gara<select id="raceFilter"><option value="">Tutte le gare</option></select></label><label>Società<select id="clubFilter"><option value="">Tutte le società</option></select></label><button id="resetFilters" type="button" class="reset-filters">Reset filtri</button></div></div><p id="status" class="status" role="status"></p><div id="results"></div></main><script>
+<div class="christmas-garland" aria-hidden="true"></div><main class="wrap"><div id="stickySpacer" aria-hidden="true"></div><div class="sticky-controls"><header class="head"><img src="assets/juvenilia-logo-orizzontale.png" alt="Polisportiva Juvenilia"><h1>Iscritti alla gara</h1><p id="race"></p></header><section class="christmas-ornaments" aria-label="Auguri di Natale">
+  <span class="christmas-scene" aria-hidden="true">🎄<span class="christmas-scene-small">🎁</span></span>
+  <div class="christmas-greeting">Buon Natale, Juvenilia!</div>
+  <span class="christmas-scene" aria-hidden="true"><span class="christmas-scene-small">✨</span>⛄</span>
+</section><nav class="nav"><a href="index.html">← Torna alle gare</a><button id="cat">Per categoria</button><button id="club">Per società</button><a id="source" class="source" target="_blank" rel="noopener noreferrer">Pagina ufficiale ↗</a></nav><input id="search" class="search" type="search" placeholder="Cerca atleta, società o categoria…" aria-label="Cerca iscritti"><div class="filters"><label>Categoria<select id="categoryFilter"><option value="">Tutte le categorie</option></select></label><label>Sesso<select id="genderFilter"><option value="">Tutti</option><option value="F">Femmine</option><option value="M">Maschi</option></select></label><label>Gara<select id="raceFilter"><option value="">Tutte le gare</option></select></label><label>Società<select id="clubFilter"><option value="">Tutte le società</option></select></label><button id="resetFilters" type="button" class="reset-filters">Reset filtri</button></div></div><p id="status" class="status" role="status"></p><div id="results"></div></main><script>
 (function(){
  const controls=document.querySelector('.sticky-controls'),spacer=document.getElementById('stickySpacer');
  function resizeControls(){spacer.style.height=matchMedia('(max-width:600px)').matches?Math.ceil(controls.getBoundingClientRect().height)+'px':'0px'}

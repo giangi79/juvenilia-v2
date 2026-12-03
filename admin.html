@@ -34,49 +34,51 @@
 </style><link rel="stylesheet" href="css/fisr-import.css?v=12"><link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
 .christmas-garland,.christmas-ornaments{display:none}
 .site-christmas{
-  --gradient-racing:linear-gradient(90deg,#23634f,#d35d5a,#ffd68e,#23634f);
+  --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
 }
 body.site-christmas header.hero,body.site-christmas header.head,body.site-christmas > main > h1{
-  background:linear-gradient(120deg,#153f35,#27654c 60%,#73343e)!important;
   color:#fff;
+  background:radial-gradient(ellipse at 18% 0%,#3a9167 0%,transparent 55%),
+             linear-gradient(115deg,#10392d,#166447 52%,#952a38)!important;
 }
-.site-christmas .event-list-month-heading,
-.site-christmas .admin-calendar-month-heading{
-  background:#235346!important;
-  border-left-color:#e4bb77!important;
+.site-christmas .event-list-month-heading,.site-christmas .admin-calendar-month-heading{
+  background:#155740!important;border-left-color:#ffce65!important;
 }
 .site-christmas .results-notices{
-  background:linear-gradient(130deg,#235346,#153b36);
-  border-color:#e4bb77;
+  background:linear-gradient(130deg,#235840,#15372d);border-color:#ffce65;
 }
 .site-christmas .christmas-garland{
-  display:block!important;
-  height:18px;
-  pointer-events:none;
+  display:block;height:26px;pointer-events:none;
   background:
-    radial-gradient(ellipse at 9px 5px,#ffe296 0 2px,transparent 4px) repeat-x,
-    radial-gradient(ellipse at 29px 6px,#ff9b9b 0 2px,transparent 4px) repeat-x,
-    radial-gradient(ellipse at 49px 5px,#9fe5bc 0 2px,transparent 4px) repeat-x,
-    linear-gradient(#1a493d,#14372e);
-  background-size:60px 14px,60px 14px,60px 14px,100% 100%;
+    radial-gradient(circle at 12px 12px,#fff 0 1px,#ffd76c 2px 4px,#ffc44d55 5px,transparent 11px),
+    radial-gradient(circle at 39px 15px,#fff 0 1px,#ff6372 2px 4px,#ff5a6755 5px,transparent 11px),
+    radial-gradient(circle at 66px 11px,#fff 0 1px,#9df4b5 2px 4px,#49ef8655 5px,transparent 11px),
+    repeating-linear-gradient(108deg,#14392c 0 8px,#1c503b 8px 14px,#153d30 14px 21px);
+  background-size:81px 26px,81px 26px,81px 26px,auto;
+  box-shadow:inset 0 -2px #c79548;
 }
 .site-christmas .christmas-ornaments{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(.65rem,3vw,1.4rem);
-  margin:.6rem auto 1rem;
-  font-size:clamp(1.35rem,4vw,2rem);
-  line-height:1.35;
-  pointer-events:none;
-  user-select:none;
+  display:flex;align-items:center;justify-content:center;gap:clamp(.65rem,3vw,2.1rem);
+  box-sizing:border-box;width:min(94%,760px);margin:14px auto 18px;padding:12px clamp(8px,2vw,24px);
+  border:2px solid #f4c268;border-radius:20px;
+  background:radial-gradient(circle at 16% 100%,#e65b5666,transparent 42%),
+    radial-gradient(circle at 89% 0%,#f6c05440,transparent 37%),linear-gradient(112deg,#9b2034,#682335 40%,#114f38 76%);
+  box-shadow:0 6px 20px #25101555,inset 0 0 0 3px #ffffff18;
+  text-align:center;
 }
-.site-christmas .christmas-ornaments span:nth-child(2){font-size:1.25em}
+.christmas-scene{font-size:clamp(1.6rem,6vw,3.8rem);line-height:1.15;filter:drop-shadow(0 3px 4px #160c1880);flex-shrink:0}
+.christmas-scene-small{font-size:clamp(1rem,3.3vw,2rem)}
+.christmas-greeting{min-width:0;color:#ffefb5;font-family:Georgia,serif;font-size:clamp(1.45rem,5vw,3.2rem);font-weight:700;line-height:1.02;text-shadow:0 2px 3px #29120f;margin:0}
+@media(max-width:480px){.site-christmas .christmas-ornaments{gap:7px}.christmas-scene-small{display:none}}
 </style></head>
 <body>
 <div class="christmas-garland" aria-hidden="true"></div>
 <div class="juvenilia-brand"><div class="juvenilia-brand-inner"><img src="assets/juvenilia-logo-orizzontale.png" alt="Polisportiva Juvenilia"><div class="juvenilia-brand-copy"><span class="juvenilia-kicker">Pattinaggio corsa</span><strong>Area amministrazione</strong></div></div><div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<header class="hero"><div><div class="eyebrow">JUVENILIA RACING TEAM</div><h1>Pannello Admin</h1></div><a class="admin-link" href="index.html">Pagina pubblica</a></header><div class="christmas-ornaments" aria-hidden="true"><span>🎁</span><span>🎄</span><span>⛄</span></div>
+<header class="hero"><div><div class="eyebrow">JUVENILIA RACING TEAM</div><h1>Pannello Admin</h1></div><a class="admin-link" href="index.html">Pagina pubblica</a></header><section class="christmas-ornaments" aria-label="Auguri di Natale">
+  <span class="christmas-scene" aria-hidden="true">🎄<span class="christmas-scene-small">🎁</span></span>
+  <div class="christmas-greeting">Buon Natale, Juvenilia!</div>
+  <span class="christmas-scene" aria-hidden="true"><span class="christmas-scene-small">✨</span>⛄</span>
+</section>
 <main class="container">
 <section id="loginCard" class="card login-card hidden"><h2>Accesso amministratore</h2><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">Accedi</button></form><p id="loginError" class="error"></p></section>
 <div id="adminApp" class="hidden">
@@ -85,7 +87,8 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
 <nav class="tabs card simple-admin-tabs" id="tabs"><button data-tab="event" class="active"><i class="fas fa-flag-checkered"></i> Gara</button><button data-tab="athletes"><i class="fas fa-users"></i> Atleti</button><button data-tab="birthdays"><i class="fas fa-cake-candles"></i> Compleanni</button><button data-tab="registrations"><i class="fas fa-list-check"></i> Iscrizioni</button><button data-tab="settings"><i class="fas fa-sliders"></i> Impostazioni</button><button data-tab="calendar"><i class="fas fa-calendar-days"></i> Calendario gare</button><button data-tab="exports"><i class="fas fa-file-export"></i> Riepiloghi</button></nav>
 <section id="tab-event" class="tab card"><h2>Gestione gara</h2><div class="form-grid"><label>Gara<select id="eventSelect"></select></label><label>Titolo<input id="eventTitleInput"></label><label>Slug<input id="eventSlugInput" placeholder="trofeo-primavera"></label><label>Scadenza generale<input id="eventDeadlineInput" type="datetime-local"></label><label class="wide">Descrizione<textarea id="eventDescriptionInput"></textarea></label><label class="setting-toggle-card"><span class="setting-toggle-copy"><strong>Pubblicata</strong><small>La gara è visibile nella pagina pubblica.</small></span><span class="setting-switch"><input id="eventPublishedInput" type="checkbox"><span class="setting-switch-ui"></span></span></label><label class="setting-toggle-card"><span class="setting-toggle-copy"><strong>Archiviata</strong><small>Nasconde la gara dalle gare attive senza eliminarla.</small></span><span class="setting-switch"><input id="eventArchivedInput" type="checkbox"><span class="setting-switch-ui"></span></span></label></div><div class="actions"><button id="newEventBtn">Nuova gara</button><a class="button secondary fisr-import-link" href="https://www.fisr.info/attivita/corsa_calendario.php#juvenilia-import" target="_blank" rel="noopener noreferrer">Importa da FISR</a><button id="saveEventBtn">Salva gara</button><button id="deleteEventBtn" class="danger" type="button">Elimina gara</button></div><section class="admin-poster-card" aria-labelledby="posterAdminTitle"><h3 id="posterAdminTitle"><i class="fas fa-image"></i> Locandina della gara</h3><p>Facoltativa. Carica un’immagine JPG, PNG o WebP (massimo 8 MB). Comparirà nella pagina pubblica della gara.</p><input id="eventPosterInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-label="Seleziona locandina"><img id="eventPosterPreview" class="hidden" alt="Anteprima locandina"><div id="eventPosterStatus" class="muted" role="status"></div><div class="actions"><button id="saveEventPosterBtn" type="button">Carica locandina</button><button id="removeEventPosterBtn" type="button" class="danger hidden">Rimuovi locandina</button></div></section><section class="results-import-card"><div class="results-import-heading"><div><span class="section-kicker">RISULTATI GARA</span><h3><i class="fas fa-ranking-star"></i> Importa risultati</h3><p>Abbina alla gara il link ufficiale RollerGames, analizza i risultati e controlla gli abbinamenti prima di salvarli.</p></div><span id="resultsSavedState" class="results-saved-state"></span></div><label class="results-url-label">Link risultati RollerGames<input id="eventResultsUrl" type="url" placeholder="https://attivita.rollergames.it/corsa/rrunn/..."></label><div class="actions"><button id="saveResultsUrlBtn" type="button" class="secondary">Salva link</button><button id="resetResultsUrlBtn" type="button" class="danger"><i class="fas fa-trash"></i> Resetta link</button><button id="analyzeResultsBtn" type="button"><i class="fas fa-magnifying-glass-chart"></i> Analizza risultati</button><button id="saveAnalyzedResultsBtn" type="button" class="hidden">Conferma e salva risultati</button><button id="showSavedResultsBtn" type="button" class="secondary hidden"><i class="fas fa-table-list"></i> Mostra risultati salvati</button></div><div id="resultsImportStatus" class="results-import-status muted"></div><div id="resultsImportPreview" class="results-import-preview hidden"></div><div id="savedResultsPanel" class="saved-results-panel hidden"></div></section></section>
 <section id="tab-athletes" class="tab card hidden"><h2>Archivio atleti</h2><div class="admin-athlete-search"><label for="athleteSearchAthletes">Cerca atleta</label><div class="admin-athlete-search-field"><input id="athleteSearchAthletes" type="search" placeholder="Nome o cognome" autocomplete="off"><button type="button" aria-label="Cancella ricerca">✕</button></div><span class="admin-athlete-search-count" aria-live="polite"></span></div><div class="form-grid"><label>Cognome e Nome<input id="athleteName"></label><label>Categoria<select id="athleteCategory"><option value="">Seleziona categoria</option><option>GIOVANISSIMI</option><option>ESORDIENTI</option><option>R12</option><option>RAGAZZI</option><option>ALLIEVI</option><option>JUNIOR</option><option>SENIOR</option></select></label><label>Sesso<select id="athleteGender"><option value="">-</option><option>M</option><option>F</option></select></label><label>Data di nascita (solo admin)<input id="athleteBirthDate" type="date"></label><label>Numero gara (facoltativo)<input id="athleteRaceNumber" type="number" min="1" step="1" inputmode="numeric" placeholder="Lascia vuoto se non noto"></label><label>Matricola (facoltativa)<input id="athleteMembershipNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Lascia vuoto se non nota"></label></div><button id="addAthleteBtn">Aggiungi atleta</button><div class="table-wrap"><table><thead><tr><th>Atleta</th><th>Categoria</th><th>Sesso</th><th>Compleanno (solo admin)</th><th>Numero gara</th><th>Matricola</th><th>Attivo</th><th>Azioni</th></tr></thead><tbody id="athletesBody"></tbody></table></div><div class="birthday-import card"><h3>Importa compleanni</h3><p>Seleziona il foglio dei tesserati. L’anteprima controlla i nomi e segnala i casi incerti; nessuna modifica avviene finché non premi Importa.</p><input id="birthdayFile" type="file" accept=".xlsx,.xls"><div id="birthdayImportPreview" aria-live="polite"></div><button id="birthdayImportApply" type="button" class="secondary hidden">Importa corrispondenze sicure</button></div><div class="birthday-import card"><h3>Promemoria Telegram</h3><p>Invia un esempio alla chat configurata, senza usare i dati di un atleta.</p><button id="birthdayTestBtn" type="button" class="secondary">Invia test compleanno</button><p id="birthdayTestResult" role="status" aria-live="polite"></p></div></section>
-<section id="tab-birthdays" class="tab card hidden"><div class="admin-athlete-search"><label for="athleteSearchBirthdays">Cerca atleta</label><div class="admin-athlete-search-field"><input id="athleteSearchBirthdays" type="search" placeholder="Nome o cognome" autocomplete="off"><button type="button" aria-label="Cancella ricerca">✕</button></div><span class="admin-athlete-search-count" aria-live="polite"></span></div><div class="birthday-calendar-head"><div><h2><i class="fas fa-cake-candles"></i> Calendario compleanni</h2><p class="muted">Solo gli atleti attivi della stagione attuale. Le date restano visibili esclusivamente nell’area admin.</p></div><div class="birthday-calendar-controls"><label>Periodo da visualizzare<select id="birthdayCalendarRange"><option value="30">Prossimi 30 giorni</option><option value="90" selected>Prossimi 90 giorni</option><option value="365">Tutto l’anno</option></select></label><button id="birthdayCalendarRefresh" type="button" class="secondary"><i class="fas fa-rotate"></i> Aggiorna</button></div></div><div id="birthdayCalendarStats" class="birthday-calendar-stats"></div><p id="birthdayCalendarState" class="muted" role="status" aria-live="polite">Apri la sezione per caricare i compleanni.</p><div class="table-wrap birthday-calendar-table"><table><thead><tr><th>Data</th><th>Atleta</th><th>Categoria</th><th>Compie</th><th>Quando</th></tr></thead><tbody id="birthdayCalendarBody"></tbody></table></div></section>\n<section id="tab-registrations" class="tab card hidden"><div class="admin-athlete-search"><label for="athleteSearchRegistrations">Cerca atleta</label><div class="admin-athlete-search-field"><input id="athleteSearchRegistrations" type="search" placeholder="Nome o cognome" autocomplete="off"><button type="button" aria-label="Cancella ricerca">✕</button></div><span class="admin-athlete-search-count" aria-live="polite"></span><span id="athleteSearchSelection" class="admin-athlete-search-selection" aria-live="polite"></span></div>
+<section id="tab-birthdays" class="tab card hidden"><div class="admin-athlete-search"><label for="athleteSearchBirthdays">Cerca atleta</label><div class="admin-athlete-search-field"><input id="athleteSearchBirthdays" type="search" placeholder="Nome o cognome" autocomplete="off"><button type="button" aria-label="Cancella ricerca">✕</button></div><span class="admin-athlete-search-count" aria-live="polite"></span></div><div class="birthday-calendar-head"><div><h2><i class="fas fa-cake-candles"></i> Calendario compleanni</h2><p class="muted">Solo gli atleti attivi della stagione attuale. Le date restano visibili esclusivamente nell’area admin.</p></div><div class="birthday-calendar-controls"><label>Periodo da visualizzare<select id="birthdayCalendarRange"><option value="30">Prossimi 30 giorni</option><option value="90" selected>Prossimi 90 giorni</option><option value="365">Tutto l’anno</option></select></label><button id="birthdayCalendarRefresh" type="button" class="secondary"><i class="fas fa-rotate"></i> Aggiorna</button></div></div><div id="birthdayCalendarStats" class="birthday-calendar-stats"></div><p id="birthdayCalendarState" class="muted" role="status" aria-live="polite">Apri la sezione per caricare i compleanni.</p><div class="table-wrap birthday-calendar-table"><table><thead><tr><th>Data</th><th>Atleta</th><th>Categoria</th><th>Compie</th><th>Quando</th></tr></thead><tbody id="birthdayCalendarBody"></tbody></table></div></section>
+<section id="tab-registrations" class="tab card hidden"><div class="admin-athlete-search"><label for="athleteSearchRegistrations">Cerca atleta</label><div class="admin-athlete-search-field"><input id="athleteSearchRegistrations" type="search" placeholder="Nome o cognome" autocomplete="off"><button type="button" aria-label="Cancella ricerca">✕</button></div><span class="admin-athlete-search-count" aria-live="polite"></span><span id="athleteSearchSelection" class="admin-athlete-search-selection" aria-live="polite"></span></div>
 <h2>Iscrizioni alla gara</h2>
 <details class="registration-view" open><summary>Elenco iscrizioni</summary>
 <div class="registrations-control-panel">
