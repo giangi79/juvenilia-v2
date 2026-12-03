@@ -150,17 +150,16 @@
   pointer-events:none;
   user-select:none;
 }
-.christmas-companion{
-  font-size:clamp(1.65rem,6vw,3rem);
+.site-christmas .christmas-scene > span{
+  display:block;
+  font-size:clamp(2rem,6vw,4rem);
   line-height:1.15;
+  transform-origin:50% 95%;
   filter:drop-shadow(0 3px 4px #0e26396b);
-}
-.christmas-snowman{display:none}
-.site-christmas .christmas-snowman{
-  display:block;font-size:clamp(2rem,6vw,4rem);
-  line-height:1.15;transform-origin:50% 95%;filter:drop-shadow(0 3px 4px #0e26396b);
   animation:christmas-snowman-sway 4.8s ease-in-out infinite;
 }
+.site-christmas .christmas-scene > span:first-child{animation-delay:-1.6s}
+.site-christmas .christmas-scene > span:last-child{animation-delay:-3.2s}
 @keyframes christmas-snowman-sway{
   0%,100%{transform:translateY(0) rotate(-6deg)}
   35%{transform:translateY(-5px) rotate(7deg)}
@@ -195,11 +194,11 @@
   48%{opacity:.38;filter:brightness(.72)}
 }
 @media(prefers-reduced-motion:reduce){
-  .site-christmas .christmas-snowman,.site-christmas .christmas-garland::before,.site-christmas .christmas-garland::after{animation:none}
+  .site-christmas .christmas-scene > span,.site-christmas .christmas-garland::before,.site-christmas .christmas-garland::after{animation:none}
 }
 
 @media(max-width:600px){
-  .site-christmas .christmas-snowman{font-size:clamp(3rem,12vw,4.5rem)}
+  .site-christmas .christmas-scene > span{font-size:clamp(3rem,12vw,4.5rem)}
 }
 </style></head><body>
 <div class="christmas-garland" aria-hidden="true"></div>
