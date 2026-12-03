@@ -12,7 +12,7 @@ function applySnow(value) {
     flakes = document.createElement('div');
     flakes.className = 'site-snow-flakes';
     flakes.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 54; i++) {
+    for (let i = 0; i < 68; i++) {
       const flake = document.createElement('i');
       flake.style.cssText = [
         '--x:' + (i * 7919 % 997) / 10 + '%',
