@@ -165,22 +165,48 @@
   width:1em;
   height:1.15em;
 }
+.christmas-santa-hat{
+  position:absolute;
+  z-index:2;
+  top:2%;
+  left:28%;
+  width:47%;
+  height:22%;
+  border-radius:75% 40% 15% 15%;
+  border-bottom:.07em solid #fff9ee;
+  background:#de2737;
+  transform:rotate(-8deg);
+}
+.christmas-santa-hat::after{
+  content:"";
+  position:absolute;
+  top:-.03em;
+  right:-.06em;
+  width:.12em;
+  height:.12em;
+  border-radius:50%;
+  background:#fff9ee;
+}
 .christmas-santa-head{
   position:absolute;
   z-index:1;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-  font-size:.62em;
-  font-style:normal;
-  line-height:1;
+  top:18%;
+  left:29%;
+  width:42%;
+  height:32%;
+  border-radius:37% 37% 50% 50%;
+  background:
+    radial-gradient(circle at 34% 31%,#372521 .025em,transparent .032em),
+    radial-gradient(circle at 66% 31%,#372521 .025em,transparent .032em),
+    radial-gradient(ellipse at 50% 38%,#f8bd94 0 46%,transparent 49%),
+    #fff9ee;
 }
 .christmas-santa-coat{
   position:absolute;
   left:19%;
-  bottom:16%;
+  bottom:17%;
   width:62%;
-  height:45%;
+  height:43%;
   border-radius:42% 42% 20% 20%;
   border-bottom:.07em solid #fff4ea;
   background:
@@ -289,7 +315,8 @@
   <span class="christmas-companion">🎄</span>
   <span class="christmas-snowman">⛄</span>
   <span class="christmas-companion christmas-santa">
-    <i class="christmas-santa-head">🎅</i>
+    <i class="christmas-santa-hat"></i>
+    <i class="christmas-santa-head"></i>
     <i class="christmas-santa-coat"></i>
   </span>
 </div>
