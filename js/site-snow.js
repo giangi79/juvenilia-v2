@@ -41,7 +41,13 @@ let reading = false, saving = false;
 function applySettings(data) {
   settings = data;
   const christmasEnabled = data.christmas_enabled === true;
+  document.documentElement.classList.toggle('site-christmas', christmasEnabled);
   document.body.classList.toggle('site-christmas', christmasEnabled);
+  try {
+    localStorage.setItem('juvenilia:christmas-theme', christmasEnabled ? 'on' : 'off');
+  } catch {
+    // The current theme still works when storage is unavailable.
+  }
   applySnow(data.enabled, data.snow_amount || 2, data.snow_speed || 2);
   for (const [id, key] of [['snowAmount','snow_amount'], ['snowSpeed','snow_speed']]) {
     const select = document.getElementById(id);
