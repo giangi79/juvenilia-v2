@@ -19,3 +19,26 @@
 .site-snow-settings{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.6rem 0}
 @media(max-width:600px){.site-snow-flakes i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.site-snow-flakes{display:none}}
+
+/* Pannello admin: controlli leggibili anche con il tema natalizio attivo. */
+.site-snow-settings{
+  display:block!important;
+  padding:18px 20px!important;
+  border:1px solid #587b96!important;
+  background:linear-gradient(145deg,#102d44,#1b3d58)!important;
+  color:#eef7ff!important;
+}
+.site-snow-settings>summary{display:block;color:#f4f9ff!important;line-height:1.4}
+.site-snow-settings>p{margin:12px 0 16px;color:#c5d9e8!important}
+.site-snow-settings label{display:block;color:#d9e9f5!important;font-size:.92rem;font-weight:800}
+.site-snow-settings select{
+  display:block;min-width:220px;margin-top:5px;
+  border-color:#58758b!important;background:#20384d!important;color:#fff!important;
+}
+.site-snow-settings #siteSnowStatus,
+.site-snow-settings #siteChristmasStatus{color:#c6e4d3;font-weight:700}
+.site-snow-settings button.secondary{background:#36536b;color:#fff}
+@media(max-width:600px){
+  .site-snow-settings{padding:15px!important}
+  .site-snow-settings select{min-width:0;width:100%}
+}
