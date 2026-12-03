@@ -42,3 +42,46 @@
   .site-snow-settings{padding:15px!important}
   .site-snow-settings select{min-width:0;width:100%}
 }
+
+/* Palette natalizia: ricolora i pannelli blu mantenendo testo e contenuti leggibili. */
+body.site-christmas :is(
+  .card,.event-card,.event-list-card,.event-overview-card,.athlete-card,.athlete,.stat,
+  .payment-item,.public-deadline-row,.event-info-card,.results-import-card,.result-match-card,
+  .saved-athlete-results,.admin-poster-card,.results-notices,.admin-calendar-month,
+  .admin-calendar-month>.admin-row,.admin-calendar-month>.form-grid,.registrations-control-panel,
+  .registration-view,.telegram-admin-card,.whatsapp-contacts-card,.birthday-import,
+  .compact-public-section,.admin-panel,.admin-section,.admin-card,.tab-panel,
+  section[id^="tab-"],#confirmedSection,#paymentBox,#documentsBox,#deadlineBox,#raceDaysBox,
+  #categoryDeadlinesBox,.site-snow-settings
+){
+  background:linear-gradient(145deg,#173e31 0%,#20523b 68%,#4a2930 100%)!important;
+  color:#f6faf5!important;
+  border-color:#a34b4d!important;
+  box-shadow:0 12px 28px rgba(8,28,17,.22)!important;
+}
+body.site-christmas :is(
+  .card,.event-card,.event-list-card,.event-overview-card,.athlete-card,.athlete,.stat,
+  .payment-item,.public-deadline-row,.event-info-card,.results-import-card,.result-match-card,
+  .saved-athlete-results,.admin-poster-card,.results-notices,.admin-calendar-month,
+  .admin-calendar-month>.admin-row,.admin-calendar-month>.admin-row strong,
+  .admin-calendar-month>.admin-row .muted,.admin-calendar-month>.admin-row small,
+  .admin-calendar-month>.admin-row .actions,.admin-calendar-month>.form-grid,
+  .registrations-control-panel,.registration-view,.telegram-admin-card,
+  .whatsapp-contacts-card,.birthday-import,.compact-public-section,.admin-panel,
+  .admin-section,.admin-card,.tab-panel,section[id^="tab-"],#confirmedSection,
+  #paymentBox,#documentsBox,#deadlineBox,#raceDaysBox,#categoryDeadlinesBox,.site-snow-settings
+) :is(p,small,.muted,.meta,label,h2,h3,h4,h5,strong,span){
+  color:#e4f0e5!important;
+}
+body.site-christmas :is(.card,.admin-card,.tab-panel,section[id^="tab-"])::before{
+  background:linear-gradient(90deg,#bd4149,#efc36c,#287a4c,transparent 92%)!important;
+  opacity:1!important;
+}
+body.site-christmas .card>:is(h2,h3):first-child::before{
+  background:linear-gradient(180deg,#e75b57,#287a4c)!important;
+  box-shadow:0 0 0 5px rgba(207,73,71,.16)!important;
+}
+body.site-christmas .event-card::before,
+body.site-christmas .athlete-card::before{
+  background:linear-gradient(180deg,#e35b55,#e8bd62,#26784a)!important;
+}
