@@ -74,10 +74,26 @@ body{margin:0;background:#14283d;color:#eef7ff;font-family:system-ui,sans-serif}
   background-size:81px 26px,81px 26px,81px 26px,auto;
   box-shadow:inset 0 -2px #c79548;
 }
+.christmas-scene{display:none}
+.site-christmas .christmas-scene{
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(2px,1vw,8px);
+  position:fixed;
+  left:max(10px,env(safe-area-inset-left));
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:5;
+  pointer-events:none;
+  user-select:none;
+}
+.christmas-companion{
+  font-size:clamp(1.65rem,6vw,3rem);
+  line-height:1.15;
+  filter:drop-shadow(0 3px 4px #0e26396b);
+}
 .christmas-snowman{display:none}
 .site-christmas .christmas-snowman{
-  display:block;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));
-  z-index:5;pointer-events:none;user-select:none;font-size:clamp(2rem,6vw,4rem);
+  display:block;font-size:clamp(2rem,6vw,4rem);
   line-height:1.15;transform-origin:50% 95%;filter:drop-shadow(0 3px 4px #0e26396b);
   animation:christmas-snowman-sway 4.8s ease-in-out infinite;
 }
@@ -129,5 +145,9 @@ body{margin:0;background:#14283d;color:#eef7ff;font-family:system-ui,sans-serif}
  if(window.ResizeObserver)new ResizeObserver(resizeControls).observe(controls);
  window.addEventListener('resize',resizeControls);window.addEventListener('load',resizeControls);resizeControls();
 })();
-</script><script type="module" src="js/official-entrants-view.js?v=6"></script><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=6"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
+</script><script type="module" src="js/official-entrants-view.js?v=6"></script><script type="module" src="js/idle-logout.js?v=2"></script><script type="module" src="js/site-snow.js?v=6"></script><div class="christmas-scene" aria-hidden="true">
+  <span class="christmas-companion">🎄</span>
+  <span class="christmas-snowman">⛄</span>
+  <span class="christmas-companion">🎅</span>
+</div>
 </body></html>
