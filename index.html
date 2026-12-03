@@ -103,7 +103,7 @@
 .notice-race-position strong{white-space:nowrap;flex-shrink:0;color:#ffdc70!important;font-size:1.05rem}
 @media(max-width:600px){.results-notice-row .results-notice-actions{display:grid;grid-template-columns:1fr 1fr}.results-notice-actions button{min-width:0}}
 </style>
-<link rel="stylesheet" href="css/site-snow.css?v=2"><style id="site-christmas-style">
+<link rel="stylesheet" href="css/site-snow.css?v=4"><style id="site-christmas-style">
 .christmas-garland{display:none}
 .site-christmas{
   --gradient-racing:linear-gradient(90deg,#ff4f58,#ffce65,#40d990,#ff4f58);
@@ -131,17 +131,26 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
 }
 .christmas-snowman{display:none}
 .site-christmas .christmas-snowman{
-  display:block;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));
-  z-index:5;pointer-events:none;user-select:none;font-size:clamp(2rem,6vw,4rem);
-  line-height:1.15;transform-origin:50% 95%;filter:drop-shadow(0 3px 4px #0e26396b);
-  animation:christmas-snowman-sway 4.8s ease-in-out infinite;
+  display:block;position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));
+  z-index:5;width:clamp(78px,11vw,102px);height:auto;pointer-events:none;user-select:none;
+  transform-origin:50% 95%;filter:drop-shadow(0 4px 5px #0e26396b);
+  animation:olaf-bounce 2.8s ease-in-out infinite;
 }
-@keyframes christmas-snowman-sway{
-  0%,100%{transform:translateY(0) rotate(-6deg)}
-  35%{transform:translateY(-5px) rotate(7deg)}
-  62%{transform:translateY(-1px) rotate(-2deg)}
+.christmas-snowman svg{display:block;width:100%;height:auto;overflow:visible}
+.site-christmas .olaf-arm-left{transform-box:fill-box;transform-origin:100% 80%;animation:olaf-wave 2.8s ease-in-out infinite}
+.site-christmas .olaf-arm-right{transform-box:fill-box;transform-origin:0 80%;animation:olaf-wave 2.8s ease-in-out infinite reverse}
+@keyframes olaf-bounce{
+  0%,100%{transform:translate(0,0) rotate(-3deg)}
+  30%{transform:translate(5px,-7px) rotate(3deg)}
+  62%{transform:translate(11px,-2px) rotate(-1deg)}
 }
-@media(prefers-reduced-motion:reduce){.site-christmas .christmas-snowman{animation:none}}
+@keyframes olaf-wave{
+  0%,100%{rotate:0deg}
+  45%{rotate:13deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-christmas .christmas-snowman,.site-christmas .olaf-arm-left,.site-christmas .olaf-arm-right{animation:none}
+}
 </style></head><body>
 <div class="christmas-garland" aria-hidden="true"></div>
 
@@ -187,5 +196,26 @@ body.site-christmas header.hero,body.site-christmas header.head,body.site-christ
  }
  schedule();
 })();
-</script><script type="module" src="js/site-snow.js?v=5"></script><span class="christmas-snowman" aria-hidden="true">⛄</span>
+</script><script type="module" src="js/site-snow.js?v=5"></script><span class="christmas-snowman" aria-hidden="true"><svg viewBox="0 0 100 132">
+  <g fill="none" stroke="#754b2d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path class="olaf-arm-left" d="M25 73 10 62 4 52m8 10-1-12m-1 12-8 2"/>
+    <path class="olaf-arm-right" d="m75 73 15-12 6-10m-8 12 1-12m1 12 8 2"/>
+    <path d="m42 13-7-10m11 10L47 2m6 11 7-9"/>
+  </g>
+  <g stroke="#b6d6e5" stroke-width="2">
+    <ellipse cx="50" cy="104" rx="26" ry="25" fill="#fff"/>
+    <ellipse cx="50" cy="72" rx="21" ry="22" fill="#fff"/>
+    <ellipse cx="50" cy="35" rx="19" ry="22" fill="#fff"/>
+  </g>
+  <g fill="#71472f"><circle cx="50" cy="96" r="3.4"/><circle cx="50" cy="108" r="3.4"/><circle cx="50" cy="119" r="3.4"/></g>
+  <path d="M64 37 96 45 64 50Z" fill="#ff8b18" stroke="#d86a0d" stroke-width="2"/>
+  <ellipse cx="44" cy="34" rx="5.8" ry="7.5" fill="#fff" stroke="#463b35" stroke-width="2"/>
+  <ellipse cx="57" cy="34" rx="5.8" ry="7.5" fill="#fff" stroke="#463b35" stroke-width="2"/>
+  <circle cx="46" cy="35" r="2.8" fill="#273443"/><circle cx="59" cy="35" r="2.8" fill="#273443"/>
+  <path d="m38 24 10-3m4 3 10-2" fill="none" stroke="#654334" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 49q11 14 23 0" fill="#532f2a" stroke="#3d2926" stroke-width="2"/>
+  <path d="m46 53 8 0-1 6q-4 2-7-1Z" fill="#fff" stroke="#d8e6e9" stroke-width="1"/>
+  <path d="m43 52 4 1-1 5-4-1Zm12 0 4-1 2 4-4 2Z" fill="#f3f8f8"/>
+  <circle cx="28" cy="42" r="4" fill="#ffaaa1"/><circle cx="72" cy="42" r="4" fill="#ffaaa1"/>
+</svg></span>
 </body></html>
