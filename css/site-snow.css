@@ -1,0 +1,20 @@
+.site-snow-flakes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.site-snow-flakes[hidden],.site-snow-bank[hidden]{display:none}
+.site-snow-flakes i{
+  position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);
+  border-radius:50%;background:#fff;box-shadow:0 0 4px #d9efff80;opacity:var(--opacity);
+  animation:site-snowfall var(--duration) linear var(--delay) infinite;
+}
+@keyframes site-snowfall{
+  from{transform:translate(0,-12px)}
+  to{transform:translate(var(--drift),calc(100vh + 24px))}
+}
+.site-snow-bank{
+  height:19px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,#f6fcff 67%,transparent 71%) 0 100%/101px 17px repeat-x,
+             radial-gradient(ellipse at 50% 100%,#cfe8f9 68%,transparent 71%) 38px 100%/139px 19px repeat-x,
+             linear-gradient(transparent 62%,#f6fcff 62%);
+}
+.site-snow-settings{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.6rem 0}
+@media(max-width:600px){.site-snow-flakes i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.site-snow-flakes{display:none}}
